@@ -1,0 +1,223 @@
+/* ---------------- RESET ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: sans-serif;
+}
+
+/* ---------------- TITLE SCREEN ---------------- */
+.title-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("images/TITLE.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.8s ease, opacity 0.8s ease;
+}
+
+.title-screen.no-bg {
+    background-image: none;
+    background-color: black;
+}
+
+.title-screen.map-bg {
+    background-image: url("images/MAPS.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.title-screen.battle-bg {
+    background-image: url("images/battle1.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ---------------- MENU ---------------- */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 20;
+    position: relative;
+}
+
+.menu button {
+    width: 220px;
+    padding: 15px;
+    font-size: 18px;
+    letter-spacing: 2px;
+    background: rgba(0,0,0,0.6);
+    color: crimson;
+    border: 2px solid crimson;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu button:hover {
+    background: crimson;
+    color: black;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px crimson;
+}
+
+/* ---------------- INTRO VIDEO ---------------- */
+.intro-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    background: black;
+    display: none;
+    z-index: 15;
+    animation: fadeIn 1s ease forwards;
+    filter: brightness(0.6);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------------- MAP UI ---------------- */
+.map-ui {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.title-screen.map-bg .map-ui {
+    display: block;
+}
+
+.gate {
+    position: absolute;
+    width: 100px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.gate:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 12px crimson);
+}
+
+/* ---------------- MANUAL GATE POSITIONS ---------------- */
+.gate1 { top: 9%; left: 46.2%; }
+.gate2 { top: 21.3%; left: 28%; }
+.gate3 { top: 18%; left: 65%; }
+.gate4 { top: 45%; left: 20%; }
+.gate5 { top: 40%; left: 73%; }
+.gate6 { top: 68%; left: 36.5%; }
+.gate7 { top: 66%; left: 66.3%; }
+.gate8 { top: 39.2%; left: 47%; }
+
+/* ---------------- PLAYER ---------------- */
+#player {
+    position: absolute;
+    bottom: 15%;        /* original vertical position */
+    left: 15%;          /* original horizontal position */
+    width: 150px;       /* original size */
+    height: auto;       /* maintain aspect ratio */
+    z-index: 10;
+    transition: none;
+    user-select: none;
+    pointer-events: none;
+    object-fit: contain;
+}
+
+/* ---------------- ENEMY ---------------- */
+#enemy {
+    position: absolute;
+    bottom: 15%;        /* original vertical position */
+    left: 85%;         /* original horizontal position */
+    width: 170px;       /* original size */
+    height: auto;       /* maintain aspect ratio */
+    z-index: 9;
+    display: none;
+    user-select: none;
+    pointer-events: none;
+    object-fit: contain;
+}
+
+/* ---------------- CONTROLS ---------------- */
+.controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 20;
+}
+
+.title-screen.battle-bg .controls {
+    display: block;
+}
+
+.control-btn {
+    position: absolute;
+    width: clamp(50px, 8vw, 80px);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.1s, filter 0.1s;
+}
+
+.control-btn:active {
+    transform: scale(0.9);
+    filter: brightness(1.4);
+}
+
+/* ---------------- CONTROL BUTTON POSITIONS ---------------- */
+.btn-left { bottom: 40px; left: 350px; }
+.btn-right { bottom: 40px; left: 450px; }
+.btn-jump { bottom: 110px; left: 400px; }
+.btn-attack { bottom: 40px; right: 20%; }
+
+/* ---------------- LIMBO SPELL ---------------- */
+#limboSpell {
+    position: absolute;
+    display: none;
+    object-fit: contain; /* ensures it stretches without distortion */
+    z-index: 8;        /* behind player but above background */
+    pointer-events: none;
+    filter: hue-rotate(-20deg) brightness(2.5) drop-shadow(0 0 15px orange)
+            drop-shadow(0 0 25px red);
+    transition: filter 0.3s;
+}
+
+
+
+/* ---------------- GENERAL IMAGES ---------------- */
+img {
+    user-select: none;
+    pointer-events: none;
+}
+@keyframes flicker {
+    0%, 100% { filter: brightness(2.5) drop-shadow(0 0 15px orange) drop-shadow(0 0 25px red); }
+    50% { filter: brightness(3) drop-shadow(0 0 20px orange) drop-shadow(0 0 30px red); }
+}
+
+#limboSpell {
+    animation: flicker 0.2s infinite;
+}
+

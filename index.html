@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>9 Gates of Hell</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="title-screen">
+
+    <!-- PLAYER -->
+    <img id="player" src="images/characters/idle/idle.png">
+
+    <!-- ENEMY -->
+    <img id="enemy" src="images/characters/enemy/enemyidle/limboidle.png">
+
+    <!-- LIMBO SPELL -->
+    <img id="limboSpell" class="limbo-spell" src="images/characters/enemy/enemyattack/limbospell.png" />
+
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <img src="images/left.png" id="leftBtn" class="control-btn btn-left">
+        <img src="images/jump.png" id="jumpBtn" class="control-btn btn-jump">
+        <img src="images/right.png" id="rightBtn" class="control-btn btn-right">
+        <img src="images/attack.png" id="attackBtn" class="control-btn btn-attack">
+    </div>
+
+    <!-- MAP UI -->
+    <div class="map-ui" id="mapUI">
+        <img src="images/1st gate.png" class="gate gate1" data-level="1">
+        <img src="images/2nd gate.png" class="gate gate2" data-level="2">
+        <img src="images/3rd gate.png" class="gate gate3" data-level="3">
+        <img src="images/4th gate.png" class="gate gate4" data-level="4">
+        <img src="images/5th gate.png" class="gate gate5" data-level="5">
+        <img src="images/6TH GATE.png" class="gate gate6" data-level="6">
+        <img src="images/7TH GATE.png" class="gate gate7" data-level="7">
+        <img src="images/8TH GATE.png" class="gate gate8" data-level="8">
+        <img src="images/gate3.png" class="gate gate9" data-level="9">
+    </div>
+
+    <!-- MENU -->
+    <div class="menu" id="mainMenu">
+        <button id="startBtn">START GAME</button>
+        <button id="storyBtn">STORY</button>
+        <button>CHARACTER</button>
+    </div>
+
+    <!-- INTRO VIDEO -->
+    <video id="introVideo" class="intro-video" src="video/intro.mp4" playsinline preload="auto"></video>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+
